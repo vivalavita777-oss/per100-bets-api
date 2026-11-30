@@ -1,6 +1,6 @@
 # PER100 AI Gateway V2 · platform compatibility
 
-Production V1 uses `https://bets.per100.pro/mcp`. For V2 MCP OAuth use the standard HTTPS endpoint `https://bets.per100.pro/ai-staging/mcp`. V2 browser reports and REST staging are available on `https://bets.per100.pro:8443`.
+Production V1 uses `https://bets.per100.pro/mcp`. For V2 MCP OAuth use `https://ai-test.per100.pro/mcp`. V2 browser reports and REST staging are available on `https://bets.per100.pro:8443`.
 
 | Surface | Connection | Result |
 |---|---|---|
@@ -31,7 +31,7 @@ Official references. [ChatGPT custom MCP](https://help.openai.com/en/articles/12
 
 MCP requests `schedule:read`, `profiles:read`, `models:read`, `history:read`, or `live:read`. The user signs in to PER100 and approves the requested scopes. Account entitlements are checked on each protected analytic request. The API key remains a credential for REST. Sportsbook and Edge Atlas calls are REST-only in staging.
 
-V2 on port 443 advertises its [protected resource metadata](https://bets.per100.pro/.well-known/oauth-protected-resource/ai-staging/mcp) in the unauthenticated GET response. The metadata points to the [V2 authorization server](https://bets.per100.pro/.well-known/oauth-authorization-server/ai-staging), which advertises CIMD, DCR, public-client exchange and PKCE S256.
+V2 on port 443 advertises its [protected resource metadata](https://ai-test.per100.pro/.well-known/oauth-protected-resource/mcp) in the unauthenticated GET response. The metadata points to the [V2 authorization server](https://bets.per100.pro/.well-known/oauth-authorization-server/ai-test-auth), which advertises CIMD, DCR, public-client exchange and PKCE S256. Sign-in and consent open on Bets, where the PER100 account session is available.
 
 ## MCP search and fetch
 

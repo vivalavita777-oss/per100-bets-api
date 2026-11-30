@@ -16,9 +16,9 @@
 ## MCP
 
 В ChatGPT откройте «Плагины» → «+» → Add custom MCP server. Добавьте отдельное
-приложение «PER100 AI Gateway V2 · Staging» с адресом `https://bets.per100.pro/ai-staging/mcp`.
+приложение «PER100 AI Gateway V2 · Staging» с адресом `https://ai-test.per100.pro/mcp`.
 Выберите OAuth и опубликованный OAuth-клиент ChatGPT (CIMD). При отсутствии этого варианта выберите DCR, если он отображается.
-Войдите на PER100 и подтвердите запрошенный доступ. Production-приложение
+Войдите в аккаунт на `bets.per100.pro` и подтвердите запрошенный доступ. Production-приложение
 PER100 Basketball с адресом `https://bets.per100.pro/mcp` остаётся подключённым.
 
 В новом чате выберите через `@` приложение V2. Для проверки попросите вызвать
@@ -28,8 +28,8 @@ PER100 Basketball с адресом `https://bets.per100.pro/mcp` остаётс
 предматчевый документ по идентификатору результата.
 [Инструкция ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
-Для ручного подключения адрес авторизации — `https://bets.per100.pro/ai-staging/mcp/authorize`,
-адрес обмена токена — `https://bets.per100.pro/ai-staging/mcp/token`. Тип клиента —
+Для ручного подключения адрес авторизации — `https://bets.per100.pro/ai-test-auth/mcp/authorize`,
+адрес обмена токена — `https://bets.per100.pro/ai-test-auth/mcp/token`. Тип клиента —
 public, метод аутентификации — `none`, PKCE — `S256`. Для ручной регистрации
 клиента используется точный callback, указанный ChatGPT. Стандартный callback
 при включённой проверке issuer — `https://chatgpt.com/connector_platform_oauth_redirect`.
