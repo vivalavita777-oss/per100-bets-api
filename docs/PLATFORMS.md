@@ -31,7 +31,7 @@ Official references. [ChatGPT custom MCP](https://help.openai.com/en/articles/12
 
 ## Dedicated OAuth scopes
 
-MCP requests `schedule:read`, `profiles:read`, `models:read`, `history:read`, or `live:read`. The user signs in to PER100 and approves the requested scopes. Account entitlements are checked on each protected analytic request. The API key remains a credential for REST. Sportsbook and Edge Atlas calls are REST-only in staging.
+MCP requests `schedule:read`, `profiles:read`, `models:read`, `history:read`, `live:read`, `markets:read`, or `research:read`. The user signs in to PER100 and approves the requested scopes. Account entitlements are checked on each protected analytic request. Markets and Edge Atlas require their corresponding read scopes. The API key remains a credential for REST. Betting tools passed authenticated Chromium checks. Their ChatGPT Web acceptance remains separate from the verified scenarios above.
 
 V2 on port 443 advertises its [protected resource metadata](https://ai-test.per100.pro/.well-known/oauth-protected-resource/mcp) in the unauthenticated GET response. The metadata points to the [V2 authorization server](https://bets.per100.pro/.well-known/oauth-authorization-server/ai-test-auth), which advertises CIMD, DCR, public-client exchange and PKCE S256. Sign-in and consent open on Bets, where the PER100 account session is available.
 
