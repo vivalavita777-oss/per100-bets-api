@@ -2,6 +2,15 @@
 
 A public integration kit for agents using the PER100 Bets match-context API. Request lineups (EXP/CONF), M2/M4 projections, first and last eligible prematch lines, published previews, LIVE markets, halftime checkpoints and historical team splits.
 
+## AI Gateway V2 preview
+
+The staging endpoint serves the new tools and Web Reports on a separate port. Start with the [English documentation](https://bets.per100.pro:8443/ai/docs?lang=en) or [Russian documentation](https://bets.per100.pro:8443/ai/docs?lang=ru).
+
+- [REST OpenAPI](openapi/per100-ai-gateway-v2.json) and [MCP tool declarations](mcp/tools.json)
+- [Platform setup and verification status](docs/PLATFORMS.md)
+- [Russian integration guide](docs/INTEGRATION_RU.md) and [browser-ready prompts](prompts/browser.md)
+- [Node.js example](examples/javascript/gateway.mjs) and [Memphis–Lakers halftime JSON](examples/chatgpt/memphis-lakers-ht.json)
+
 - [English API documentation](https://bets.per100.pro/api-docs?lang=en) · [Документация на русском](https://bets.per100.pro/api-docs?lang=ru)
 - [OpenAPI schema](per100-bets-openapi.json) · [API reference (RU)](API_REFERENCE_RU.md)
 - [Agent instructions (RU)](GPT_INSTRUCTIONS_RU.txt) · [Python setup (RU)](README_RU.md)

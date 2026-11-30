@@ -1,5 +1,7 @@
 # PER100 Bets · подключение AI-агента
 
+Тестовая версия AI Gateway V2 описана в [руководстве по интеграции](docs/INTEGRATION_RU.md). Можно открыть [поиск игр](https://bets.per100.pro:8443/ai/find), [Web Report](https://bets.per100.pro:8443/ai/reports/demo) и [OpenAPI](openapi/per100-ai-gateway-v2.json). Версия API V1 ниже продолжает работать.
+
 Документацию можно читать без входа. Для запроса контекста агенту нужен HTTP-клиент, который передаёт ключ в заголовке `Authorization: Bearer`. Подключение к БД не требуется. [Документация Bets](https://bets.per100.pro/api-docs?lang=ru)
 
 ## Запуск на другом компьютере

@@ -1,0 +1,1095 @@
+{
+  "tools": [
+    {
+      "name": "get_profile",
+      "title": "PER100 account",
+      "description": "Identify the PER100 account connected to this session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": []
+          }
+        ],
+        "openai/profile": true
+      }
+    },
+    {
+      "name": "analyze_game",
+      "title": "Analyze a PER100 basketball game",
+      "description": "Analyze a PER100 game from its URL. Use prematch for saved EXP/CONF lineups and basketball projections before tipoff; use halftime for the saved official score, pace, rosters, shooting and projected second-half points. State which snapshot you use and explain missing data. For an unfinished first half, report that halftime is unavailable.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Game URL from per100.pro or bets.per100.pro"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "prematch",
+              "halftime"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "models:read",
+              "live:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "search",
+      "title": "Search PER100 games",
+      "description": "Search by team and optionally a date YYYY-MM-DD.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "schedule:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fetch",
+      "title": "Read a PER100 game document",
+      "description": "Use an id returned by search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "models:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "games_search",
+      "title": "Find games by date, time zone and team.",
+      "description": "Find games by date, time zone and team.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "league": {
+            "anyOf": [
+              {
+                "enum": [
+                  "nba",
+                  "euroleague",
+                  "acb-liga",
+                  "nbl",
+                  "vtb"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "League"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "pattern": "^20\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Season"
+          },
+          "date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date From"
+          },
+          "date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date To"
+          },
+          "timezone": {
+            "default": "Europe/Moscow",
+            "maxLength": 70,
+            "title": "Timezone",
+            "type": "string"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Team"
+          },
+          "opponent": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Opponent"
+          },
+          "game_status": {
+            "default": "all",
+            "enum": [
+              "all",
+              "live",
+              "scheduled",
+              "finished"
+            ],
+            "title": "Game Status",
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 25,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "Schedule",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "schedule:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "directory_search",
+      "title": "Find teams or players and their season membership.",
+      "description": "Find teams or players and their season membership.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "league": {
+            "default": "nba",
+            "enum": [
+              "nba",
+              "euroleague",
+              "acb-liga",
+              "nbl",
+              "vtb"
+            ],
+            "title": "League",
+            "type": "string"
+          },
+          "season": {
+            "default": "2027",
+            "pattern": "^20\\d{2}$",
+            "title": "Season",
+            "type": "string"
+          },
+          "kind": {
+            "default": "player",
+            "enum": [
+              "team",
+              "player"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 90,
+            "minLength": 2,
+            "title": "Query",
+            "type": "string"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Team"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Directory",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "profiles:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "game_analysis",
+      "title": "Get a saved EXP/CONF or official halftime report from a PER100 match URL.",
+      "description": "Get a saved EXP/CONF or official halftime report from a PER100 match URL.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Url",
+            "type": "string"
+          },
+          "mode": {
+            "default": "prematch",
+            "enum": [
+              "prematch",
+              "halftime"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXP",
+                  "CONF"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Stage"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "m2",
+                  "m4"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "Game",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "models:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "injury_report",
+      "title": "Read official NBA player availability and compare it with saved lineups.",
+      "description": "Read official NBA player availability and compare it with saved lineups.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Url",
+            "type": "string"
+          },
+          "mode": {
+            "default": "prematch",
+            "enum": [
+              "prematch",
+              "halftime"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXP",
+                  "CONF"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Stage"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "m2",
+                  "m4"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "Game",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "models:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "player_history",
+      "title": "Compare complete official NBA games with and without multiple players.",
+      "description": "Compare complete official NBA games with and without multiple players.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "team": {
+            "maxLength": 90,
+            "minLength": 2,
+            "title": "Team",
+            "type": "string"
+          },
+          "seasons": {
+            "items": {
+              "pattern": "^20\\d{2}$",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Seasons",
+            "type": "array"
+          },
+          "absent": {
+            "items": {
+              "pattern": "^\\d{1,15}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Absent",
+            "type": "array"
+          },
+          "present": {
+            "items": {
+              "pattern": "^\\d{1,15}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Present",
+            "type": "array"
+          },
+          "date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date From"
+          },
+          "date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date To"
+          },
+          "timezone": {
+            "default": "Europe/Moscow",
+            "maxLength": 70,
+            "title": "Timezone",
+            "type": "string"
+          },
+          "last_n": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last N"
+          },
+          "venue": {
+            "default": "all",
+            "enum": [
+              "all",
+              "home",
+              "away"
+            ],
+            "title": "Venue",
+            "type": "string"
+          },
+          "opponent": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Opponent"
+          },
+          "competition": {
+            "default": "all",
+            "enum": [
+              "all",
+              "regular",
+              "cup",
+              "playoffs"
+            ],
+            "title": "Competition",
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 25,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "team",
+          "seasons"
+        ],
+        "title": "History",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "history:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "player_usage",
+      "title": "Separate verified on/off possessions, lineups, or saved minute forecasts.",
+      "description": "Separate verified on/off possessions, lineups, or saved minute forecasts.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Url",
+            "type": "string"
+          },
+          "side": {
+            "default": "home",
+            "enum": [
+              "home",
+              "away"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "player": {
+            "pattern": "^\\d{1,15}$",
+            "title": "Player",
+            "type": "string"
+          },
+          "lineup": {
+            "items": {
+              "pattern": "^\\d{1,15}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Lineup",
+            "type": "array"
+          },
+          "mode": {
+            "default": "on_off",
+            "enum": [
+              "on_off",
+              "lineup",
+              "forecast"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "lookback": {
+            "default": 10,
+            "enum": [
+              5,
+              10,
+              20
+            ],
+            "title": "Lookback",
+            "type": "integer"
+          },
+          "period": {
+            "default": "MATCH",
+            "enum": [
+              "MATCH",
+              "Q1",
+              "Q2",
+              "H1",
+              "Q3",
+              "Q4",
+              "H2"
+            ],
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "player"
+        ],
+        "title": "Usage",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "history:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "team_analysis",
+      "title": "Query existing team comparison and season/rotation/shot analysis.",
+      "description": "Query existing team comparison and season/rotation/shot analysis.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "league": {
+            "enum": [
+              "nba",
+              "euroleague",
+              "acb-liga",
+              "nbl",
+              "vtb"
+            ],
+            "title": "League",
+            "type": "string"
+          },
+          "season": {
+            "pattern": "^20\\d{2}$",
+            "title": "Season",
+            "type": "string"
+          },
+          "team": {
+            "maxLength": 90,
+            "minLength": 2,
+            "title": "Team",
+            "type": "string"
+          },
+          "opponent": {
+            "maxLength": 90,
+            "minLength": 2,
+            "title": "Opponent",
+            "type": "string"
+          },
+          "section": {
+            "default": "overview",
+            "enum": [
+              "overview",
+              "quarters",
+              "segments",
+              "zones",
+              "pairs",
+              "trio",
+              "four",
+              "five",
+              "substitutions",
+              "rotations",
+              "lead"
+            ],
+            "title": "Section",
+            "type": "string"
+          },
+          "window": {
+            "default": "season",
+            "enum": [
+              "season",
+              "last5",
+              "last10"
+            ],
+            "title": "Window",
+            "type": "string"
+          },
+          "venue": {
+            "default": "all",
+            "enum": [
+              "all",
+              "home",
+              "away"
+            ],
+            "title": "Venue",
+            "type": "string"
+          },
+          "period": {
+            "default": 0,
+            "maximum": 4,
+            "minimum": 0,
+            "title": "Period",
+            "type": "integer"
+          },
+          "score_state": {
+            "default": "all",
+            "enum": [
+              "all",
+              "leading",
+              "tied",
+              "trailing"
+            ],
+            "title": "Score State",
+            "type": "string"
+          },
+          "player_ids": {
+            "items": {
+              "pattern": "^\\d{1,15}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Player Ids",
+            "type": "array"
+          },
+          "historical_opponent": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Historical Opponent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "league",
+          "season",
+          "team",
+          "opponent"
+        ],
+        "title": "Teams",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "profiles:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "live",
+      "title": "Read current official facts, saved checkpoints or Team Period.",
+      "description": "Read current official facts, saved checkpoints or Team Period.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "summary",
+              "full",
+              "raw_matches"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Url",
+            "type": "string"
+          },
+          "mode": {
+            "default": "current",
+            "enum": [
+              "current",
+              "halftime",
+              "checkpoints",
+              "team_period"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EXP",
+                  "CONF"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Stage"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "m2",
+                  "m4"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "Live",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "live:read"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
