@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "PER100 Bets Match Context", "version": "1.1.0", "description": "Read-only basketball context with saved models, player availability and bookmaker observations."},
+  "servers": [{"url": "https://bets.per100.pro"}],
+  "security": [{"BetsKey": []}],
+  "paths": {
+    "/api/bets/v1/games/{league}/{season}/{game_id}/context": {
+      "get": {
+        "operationId": "getBetsMatchContext",
+        "summary": "Get the context of one basketball match",
+        "description": "Pass format=agent. Omit checkpoint for current LIVE or use HT for archived halftime. Choose a player for on/off splits. NBA player roles use whole games. Saved player prices carry timestamps.",
+        "x-openai-isConsequential": false,
+        "parameters": [
+          {"name":"league","in":"path","required":true,"schema":{"type":"string","enum":["nba","euroleague","acb-liga","nbl","vtb"]}},
+          {"name":"season","in":"path","required":true,"description":"Season as shown on PER100. For 2026/27 use 2027.","schema":{"type":"string","pattern":"^[0-9]{4}$"}},
+          {"name":"game_id","in":"path","required":true,"description":"Canonical game ID from the URL. Keep all leading zeroes.","schema":{"type":"string","pattern":"^[0-9]{1,12}$"}},
+          {"name":"format","in":"query","required":true,"schema":{"type":"string","enum":["agent"],"default":"agent"}},
+          {"name":"lang","in":"query","schema":{"type":"string","enum":["ru","en"],"default":"ru"}},
+          {"name":"lookback","in":"query","description":"Maximum number of previous finished games for each team.","schema":{"type":"string","enum":["5","10","20"],"default":"10"}},
+          {"name":"period","in":"query","description":"Historical sample only. Use H2 for evidence on second halves.","schema":{"type":"string","enum":["MATCH","Q1","Q2","H1","Q3","Q4","H2"],"default":"MATCH"}},
+          {"name":"checkpoint","in":"query","description":"Omit for current LIVE. HT requests an archived halftime anchor.","schema":{"type":"string","enum":["HT"]}},
+          {"name":"home_player","in":"query","description":"Canonical ID or name of a player on the home team.","schema":{"type":"string","minLength":1,"maxLength":80}},
+          {"name":"away_player","in":"query","description":"Canonical ID or name of a player on the away team.","schema":{"type":"string","minLength":1,"maxLength":80}},
+          {"name":"player_roles","in":"query","description":"Enable official NBA whole-game roles, Injury Report and saved individual player markets.","schema":{"type":"boolean","default":false}}
+        ],
+        "responses": {
+          "200": {"description":"Match evidence. Every section has its own scope and timestamps.","content":{"application/json":{"schema":{"type":"object","properties":{
+            "identity":{"type":"object","additionalProperties":true},"game":{"type":"object","additionalProperties":true},
+            "prematch":{"type":"object","additionalProperties":true},"prematch_line":{"type":"object","additionalProperties":true},
+            "preview":{"type":"object","additionalProperties":true},"teams":{"type":"object","additionalProperties":true},
+            "live":{"type":["object","null"],"additionalProperties":true},"checkpoint":{"type":["object","null"],"additionalProperties":true},
+            "player_context":{"type":"object","additionalProperties":true},"method":{"type":"object","additionalProperties":true}
+          },"additionalProperties":true}}}},
+          "401":{"description":"Missing, invalid or revoked key."}, "404":{"description":"Match not found."},
+          "422":{"description":"Invalid parameter."}, "429":{"description":"Account request limit reached."}, "503":{"description":"Temporarily unavailable."}
+        }
+      }
+    }
+  },
+  "components":{"securitySchemes":{"BetsKey":{"type":"http","scheme":"bearer","description":"PER100 Bets key created in the PER100 account. Paste value without the Bearer prefix in the Actions editor."}}}
+}
