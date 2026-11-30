@@ -8,7 +8,7 @@ Staging base URL: `https://bets.per100.pro:8443`. Use `/mcp` for MCP and `/api/a
 | External HTTPS client | [OpenAPI JSON](../openapi/per100-ai-gateway-v2.json) and PER100 Bearer header | VERIFIED |
 | MCP protocol test client | Streamable HTTP, OAuth 2.1, scoped tools, refresh and revoke | VERIFIED |
 | ChatGPT web, custom MCP | Plugins → Add custom MCP server → OAuth. Use the ChatGPT published identity when available | NOT_TESTED |
-| Ordinary ChatGPT web chat | Open a shared report link. If the chat cannot reach it, attach Markdown or JSON | NOT_TESTED |
+| Ordinary ChatGPT web chat | Open a shared report link. If the chat cannot reach it, attach Markdown or JSON | PARTIAL |
 | Claude web | Customize → Connectors → Custom → Web, then OAuth with “Register automatically” for this staging server | NOT_TESTED |
 | Gemini web | Try the Web Report link or upload exported Markdown/JSON | NOT_TESTED |
 | Gemini API | Use the function-calling JSON schemas and an application-side REST client | NOT_TESTED |
@@ -18,6 +18,11 @@ Staging base URL: `https://bets.per100.pro:8443`. Use `/mcp` for MCP and `/api/a
 | Cursor | Add a remote server in Customize. Its documented web and loopback callbacks are accepted by dynamic registration | NOT_TESTED |
 
 VERIFIED here means a successful call on the listed surface. The official SDK test does not count as a successful request from a vendor's conversational client. A provider may also restrict connections to nonstandard HTTPS ports. Keep API keys in the HTTP client's secret storage.
+
+On the OpenAI web tool the [public mirror](../examples/chatgpt/memphis-lakers-ht.json)
+returned the full demo report, including its report ID and the 107.0-point projection.
+Neither that check nor the browser test confirms a separate ordinary ChatGPT session
+can access the live staging address on port 8443.
 
 Official references. [ChatGPT custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [Claude web connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Gemini API function calling](https://ai.google.dev/gemini-api/docs/function-calling) · [DeepSeek API tool calls](https://api-docs.deepseek.com/guides/tool_calls/) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Cursor MCP](https://cursor.com/docs/mcp)
 
