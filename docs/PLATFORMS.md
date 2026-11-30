@@ -1,6 +1,6 @@
 # PER100 AI Gateway V2 · platform compatibility
 
-Production V1 uses `https://bets.per100.pro/mcp`. The V2 staging base is `https://bets.per100.pro:8443`, with `/mcp` for MCP and `/api/ai/v2` for REST. V2 also serves shareable HTML, Markdown, JSON and CSV reports.
+Production V1 uses `https://bets.per100.pro/mcp`. For V2 MCP OAuth use the standard HTTPS endpoint `https://bets.per100.pro/ai-staging/mcp`. V2 browser reports and REST staging are available on `https://bets.per100.pro:8443`.
 
 | Surface | Connection | Result |
 |---|---|---|
@@ -8,7 +8,7 @@ Production V1 uses `https://bets.per100.pro/mcp`. The V2 staging base is `https:
 | External HTTPS client | [OpenAPI JSON](../openapi/per100-ai-gateway-v2.json) and PER100 Bearer header | VERIFIED |
 | MCP protocol test client | Streamable HTTP, OAuth 2.1, scoped tools, refresh and revoke | VERIFIED |
 | ChatGPT Web · production Basketball MCP V1 | Native OAuth, tool discovery, two authorized PREMATCH and HALFTIME calls for NBA `0022600302` | **VERIFIED** · 1 Dec 2026 |
-| Chromium OAuth · AI Gateway V2 staging | Browser sign-in and consent with ChatGPT's published client identity, code exchange and both game analysis modes | VERIFIED · 1 Dec 2026 |
+| Chromium OAuth · AI Gateway V2 staging | On HTTPS 443, tested discovery, consent, PKCE exchange and both game analysis modes using CIMD and a registered public client | VERIFIED · 1 Dec 2026 |
 | ChatGPT Web · AI Gateway V2 staging | Install as a separate custom MCP app and complete OAuth from ChatGPT | NOT_TESTED |
 | Ordinary ChatGPT web chat | Open a shared report link. If the chat cannot reach it, attach Markdown or JSON | PARTIAL |
 | Claude web | Customize → Connectors → Custom → Web, then OAuth with “Register automatically” for this staging server | NOT_TESTED |
@@ -23,13 +23,15 @@ On 1 Dec 2026 the production V1 server recorded the OAuth code exchange at 01:01
 
 On the OpenAI web tool the [public mirror](../examples/chatgpt/memphis-lakers-ht.json)
 returned the full demo report, including its report ID and the 107.0-point projection.
-Opening the mirror verifies report access through the OpenAI web tool. A provider may restrict connections to nonstandard HTTPS ports such as 8443.
+Opening the mirror verifies report access through the OpenAI web tool.
 
 Official references. [ChatGPT custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [Claude web connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Gemini API function calling](https://ai.google.dev/gemini-api/docs/function-calling) · [DeepSeek API tool calls](https://api-docs.deepseek.com/guides/tool_calls/) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Cursor MCP](https://cursor.com/docs/mcp)
 
 ## Dedicated OAuth scopes
 
 MCP requests `schedule:read`, `profiles:read`, `models:read`, `history:read`, or `live:read`. The user signs in to PER100 and approves the requested scopes. Account entitlements are checked on each protected analytic request. The API key remains a credential for REST. Sportsbook and Edge Atlas calls are REST-only in staging.
+
+V2 on port 443 advertises its [protected resource metadata](https://bets.per100.pro/.well-known/oauth-protected-resource/ai-staging/mcp) in the unauthenticated GET response. The metadata points to the [V2 authorization server](https://bets.per100.pro/.well-known/oauth-authorization-server/ai-staging), which advertises CIMD, DCR, public-client exchange and PKCE S256.
 
 ## MCP search and fetch
 

@@ -16,8 +16,8 @@
 ## MCP
 
 В ChatGPT откройте «Плагины» → «+» → Add custom MCP server. Добавьте отдельное
-приложение «PER100 AI Gateway V2 · Staging» с адресом `https://bets.per100.pro:8443/mcp`.
-Выберите OAuth и опубликованный OAuth-клиент ChatGPT, если интерфейс показывает этот выбор.
+приложение «PER100 AI Gateway V2 · Staging» с адресом `https://bets.per100.pro/ai-staging/mcp`.
+Выберите OAuth и опубликованный OAuth-клиент ChatGPT (CIMD). При отсутствии этого варианта выберите DCR, если он отображается.
 Войдите на PER100 и подтвердите запрошенный доступ. Production-приложение
 PER100 Basketball с адресом `https://bets.per100.pro/mcp` остаётся подключённым.
 
@@ -27,6 +27,12 @@ PER100 Basketball с адресом `https://bets.per100.pro/mcp` остаётс
 `games_search` проверяет поиск матчей через V2, а `fetch` возвращает сохранённый
 предматчевый документ по идентификатору результата.
 [Инструкция ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
+Для ручного подключения адрес авторизации — `https://bets.per100.pro/ai-staging/mcp/authorize`,
+адрес обмена токена — `https://bets.per100.pro/ai-staging/mcp/token`. Тип клиента —
+public, метод аутентификации — `none`, PKCE — `S256`. Для ручной регистрации
+клиента используется точный callback, указанный ChatGPT. Стандартный callback
+при включённой проверке issuer — `https://chatgpt.com/connector_platform_oauth_redirect`.
 
 Для NBA темп M2 хранится как Pace40. При сравнении с M4 умножайте его до округления
 на `48/40`. Значение M4 соответствует ожидаемым владениям одной команды за
