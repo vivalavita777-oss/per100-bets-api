@@ -9,7 +9,7 @@ Production V1 uses `https://bets.per100.pro/mcp`. For V2 MCP OAuth use `https://
 | MCP protocol test client | Streamable HTTP, OAuth 2.1, scoped tools, refresh and revoke | VERIFIED |
 | ChatGPT Web · production Basketball MCP V1 | Native OAuth, tool discovery, two authorized PREMATCH and HALFTIME calls for NBA `0022600302` | **VERIFIED** · 1 Dec 2026 |
 | Chromium OAuth · AI Gateway V2 staging | On HTTPS 443, tested discovery, consent, PKCE exchange and both game analysis modes using CIMD and a registered public client | VERIFIED · 1 Dec 2026 |
-| ChatGPT Web · AI Gateway V2 staging | Install as a separate custom MCP app and complete OAuth from ChatGPT | NOT_TESTED |
+| ChatGPT Web · AI Gateway V2 staging | OAuth at `https://ai-test.per100.pro/mcp`; `game_analysis` PREMATCH/HALFTIME, `games_search`, `directory_search`, `search`, `fetch`, `injury_report`, `player_usage` team ON/OFF, `team_analysis` overview, and `live` checkpoints | **VERIFIED** for the listed scenarios · 1 Dec 2026 |
 | Ordinary ChatGPT web chat | Open a shared report link. If the chat cannot reach it, attach Markdown or JSON | PARTIAL |
 | Claude web | Customize → Connectors → Custom → Web, then OAuth with “Register automatically” for this staging server | NOT_TESTED |
 | Gemini web | Try the Web Report link or upload exported Markdown/JSON | NOT_TESTED |
@@ -20,6 +20,8 @@ Production V1 uses `https://bets.per100.pro/mcp`. For V2 MCP OAuth use `https://
 | Cursor | Add a remote server in Customize. Its documented web and loopback callbacks are accepted by dynamic registration | NOT_TESTED |
 
 On 1 Dec 2026 the production V1 server recorded the OAuth code exchange at 01:01:56 MSK and two authorized analysis requests for the same grant in the 01:03 MSK bucket. The user confirmed the PREMATCH and HALFTIME results in ChatGPT Web. The real ChatGPT Web session and the V2 Chromium replay have separate acceptance statuses.
+
+The user confirmed the listed V2 scenarios in an authenticated ChatGPT Web session, including parity with the Memphis–Lakers V1 reference, and the San Antonio schedule, injury report, EXP and team ON/OFF. V2 historical coverage and individual usage are under separate acceptance.
 
 On the OpenAI web tool the [public mirror](../examples/chatgpt/memphis-lakers-ht.json)
 returned the full demo report, including its report ID and the 107.0-point projection.
