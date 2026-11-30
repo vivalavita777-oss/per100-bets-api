@@ -1,13 +1,15 @@
 # PER100 AI Gateway V2 · platform compatibility
 
-Staging base URL: `https://bets.per100.pro:8443`. Use `/mcp` for MCP and `/api/ai/v2` for REST. The server produces HTML, Markdown, JSON and CSV for browser chats and clients without a connector.
+Production V1 uses `https://bets.per100.pro/mcp`. The V2 staging base is `https://bets.per100.pro:8443`, with `/mcp` for MCP and `/api/ai/v2` for REST. V2 also serves shareable HTML, Markdown, JSON and CSV reports.
 
 | Surface | Connection | Result |
 |---|---|---|
 | Standard browser, no JavaScript and no reader cookie | Open the [demo report](https://bets.per100.pro:8443/ai/reports/demo) or a report URL | VERIFIED |
 | External HTTPS client | [OpenAPI JSON](../openapi/per100-ai-gateway-v2.json) and PER100 Bearer header | VERIFIED |
 | MCP protocol test client | Streamable HTTP, OAuth 2.1, scoped tools, refresh and revoke | VERIFIED |
-| ChatGPT web, custom MCP | Plugins → Add custom MCP server → OAuth. Use the ChatGPT published identity when available | NOT_TESTED |
+| ChatGPT Web · production Basketball MCP V1 | Native OAuth, tool discovery, two authorized PREMATCH and HALFTIME calls for NBA `0022600302` | **VERIFIED** · 1 Dec 2026 |
+| Chromium OAuth · AI Gateway V2 staging | Browser sign-in and consent with ChatGPT's published client identity, code exchange and both game analysis modes | VERIFIED · 1 Dec 2026 |
+| ChatGPT Web · AI Gateway V2 staging | Install as a separate custom MCP app and complete OAuth from ChatGPT | NOT_TESTED |
 | Ordinary ChatGPT web chat | Open a shared report link. If the chat cannot reach it, attach Markdown or JSON | PARTIAL |
 | Claude web | Customize → Connectors → Custom → Web, then OAuth with “Register automatically” for this staging server | NOT_TESTED |
 | Gemini web | Try the Web Report link or upload exported Markdown/JSON | NOT_TESTED |
@@ -17,12 +19,11 @@ Staging base URL: `https://bets.per100.pro:8443`. Use `/mcp` for MCP and `/api/a
 | Codex | Add a remote Streamable HTTP MCP server. For local OAuth, the server allows bounded loopback callbacks | NOT_TESTED |
 | Cursor | Add a remote server in Customize. Its documented web and loopback callbacks are accepted by dynamic registration | NOT_TESTED |
 
-VERIFIED here means a successful call on the listed surface. The official SDK test does not count as a successful request from a vendor's conversational client. A provider may also restrict connections to nonstandard HTTPS ports. Keep API keys in the HTTP client's secret storage.
+On 1 Dec 2026 the production V1 server recorded the OAuth code exchange at 01:01:56 MSK and two authorized analysis requests for the same grant in the 01:03 MSK bucket. The user confirmed the PREMATCH and HALFTIME results in ChatGPT Web. The real ChatGPT Web session and the V2 Chromium replay have separate acceptance statuses.
 
 On the OpenAI web tool the [public mirror](../examples/chatgpt/memphis-lakers-ht.json)
 returned the full demo report, including its report ID and the 107.0-point projection.
-Neither that check nor the browser test confirms a separate ordinary ChatGPT session
-can access the live staging address on port 8443.
+Opening the mirror verifies report access through the OpenAI web tool. A provider may restrict connections to nonstandard HTTPS ports such as 8443.
 
 Official references. [ChatGPT custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [Claude web connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Gemini API function calling](https://ai.google.dev/gemini-api/docs/function-calling) · [DeepSeek API tool calls](https://api-docs.deepseek.com/guides/tool_calls/) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Cursor MCP](https://cursor.com/docs/mcp)
 
@@ -33,3 +34,7 @@ MCP requests `schedule:read`, `profiles:read`, `models:read`, `history:read`, or
 ## MCP search and fetch
 
 `search` accepts a team name and an optional ISO date. It returns canonical PER100 match URLs and stable IDs. `fetch` accepts one of those IDs and returns the saved prematch document. Use `game_analysis` to request the archived halftime report explicitly.
+
+## NBA pace
+
+The saved M2 prematch `pace` is Pace40, expected possessions per team normalized to 40 minutes. M4 uses expected possessions per team over regulation, which is Pace48 in the NBA. Multiply the unrounded M2 pace by `48/40` for comparison. For Memphis–Lakers `0022600302`, EXP and CONF respectively convert to about 98.6936 and 98.7434 possessions per team. Both display as 98.7 after rounding. Halftime Pace48, 93.0 for this match, is based on the observed possessions and elapsed game time.
